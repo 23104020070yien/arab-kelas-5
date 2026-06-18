@@ -1,0 +1,1257 @@
+cat > /mnt/user-data/outputs/belajar-arab-kelas5.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belajar Bahasa Arab — Kelas 5</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#FFF8F0;--green:#2ECC71;--green-d:#1E8449;--blue:#3498DB;--blue-d:#2471A3;
+  --yellow:#F1C40F;--orange:#E67E22;--red:#E74C3C;--purple:#8E44AD;--pink:#E91E8C;
+  --teal:#1ABC9C;--card:#fff;--shadow:0 4px 20px rgba(0,0,0,.12);--r:18px;
+  --fd:'Fredoka One',cursive;--fb:'Nunito',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--fb);background:var(--bg);min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+nav{background:linear-gradient(135deg,#5B21B6,#2563EB);padding:0 20px;display:flex;align-items:center;gap:8px;height:60px;position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(91,33,182,.35);overflow-x:auto}
+.nav-logo{font-family:var(--fd);color:#fff;font-size:1.25rem;margin-right:auto;white-space:nowrap}
+.nav-logo span{color:#FCD34D}
+.nb{background:rgba(255,255,255,.18);border:none;border-radius:10px;color:#fff;font-family:var(--fb);font-size:.78rem;font-weight:700;padding:7px 12px;cursor:pointer;transition:background .2s;white-space:nowrap}
+.nb:hover{background:rgba(255,255,255,.32)}
+.nb.active{background:#FCD34D;color:#1e1e1e}
+
+/* MAIN */
+main{padding:20px 16px 80px;max-width:940px;margin:0 auto}
+.sec{display:none}.sec.active{display:block}
+
+/* HOME */
+.hero{text-align:center;padding:36px 16px 16px}
+.hero-icon{font-size:4.5rem;display:block;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.hero h1{font-family:var(--fd);font-size:2.2rem;color:#5B21B6;margin-top:10px;line-height:1.25}
+.hero p{color:#777;font-size:.98rem;font-weight:600;margin-top:6px}
+
+.chapter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:28px}
+.chapter-card{background:var(--card);border-radius:var(--r);padding:22px 16px 18px;text-align:center;cursor:pointer;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;border-top:5px solid transparent;position:relative;overflow:hidden}
+.chapter-card:hover{transform:translateY(-5px);box-shadow:0 10px 28px rgba(0,0,0,.15)}
+.chapter-card .cc-icon{font-size:2.6rem;margin-bottom:8px;display:block}
+.chapter-card h3{font-family:var(--fd);font-size:1.05rem;color:#222}
+.chapter-card p{font-size:.75rem;color:#888;margin-top:4px;font-weight:600}
+.chapter-card .cc-badge{position:absolute;top:10px;right:10px;font-size:.65rem;font-weight:800;padding:3px 8px;border-radius:20px;color:#fff}
+
+.cc1{border-color:#3B82F6}.cc1 .cc-badge{background:#3B82F6}
+.cc2{border-color:#10B981}.cc2 .cc-badge{background:#10B981}
+.cc3{border-color:#F59E0B}.cc3 .cc-badge{background:#F59E0B}
+.cc4{border-color:#EF4444}.cc4 .cc-badge{background:#EF4444}
+.cc5{border-color:#8B5CF6}.cc5 .cc-badge{background:#8B5CF6}
+.cc6{border-color:#EC4899}.cc6 .cc-badge{background:#EC4899}
+.cc7{border-color:#06B6D4}.cc7 .cc-badge{background:#06B6D4}
+
+/* PAGE HEADING */
+.ph{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.ph h2{font-family:var(--fd);font-size:1.7rem;color:#222}
+.back-btn{background:none;border:2px solid #ddd;border-radius:30px;padding:6px 14px;font-family:var(--fb);font-weight:700;font-size:.82rem;cursor:pointer;color:#555;transition:all .2s}
+.back-btn:hover{background:#5B21B6;color:#fff;border-color:#5B21B6}
+
+/* TABS */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{background:#E8E8E8;border:none;border-radius:30px;padding:8px 18px;font-family:var(--fb);font-weight:700;font-size:.82rem;cursor:pointer;color:#555;transition:all .2s}
+.tab:hover{background:#DDD0FF;color:#333}
+.tab.active{background:#5B21B6;color:#fff}
+
+/* MATERI CARD */
+.mcard{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);margin-bottom:14px}
+.mcard h3{font-family:var(--fd);font-size:1.2rem;color:#5B21B6;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+
+/* KOSAKATA GRID */
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:8px}
+.kitem{background:linear-gradient(135deg,#F0F4FF,#fff);border:2px solid #D0D8FF;border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;transition:transform .15s,border-color .15s}
+.kitem:hover{transform:scale(1.05);border-color:#8B5CF6}
+.kitem .ki-icon{font-size:2rem;display:block;margin-bottom:4px}
+.kitem .ki-arab{font-size:1.3rem;color:#222;font-weight:700;direction:rtl}
+.kitem .ki-arti{font-size:.75rem;color:#8B5CF6;font-weight:700;margin-top:3px}
+
+/* RULE BOX */
+.rbox{background:linear-gradient(135deg,#EEF2FF,#F5F0FF);border-left:5px solid #6366F1;border-radius:12px;padding:14px 18px;margin:10px 0}
+.rbox .rb-arab{font-size:1.8rem;color:#222;direction:rtl;font-weight:700;display:block;text-align:center;margin:8px 0}
+.rbox .rb-label{font-weight:800;color:#4338CA;font-size:.88rem}
+.rbox p{color:#555;font-size:.88rem;margin-top:4px}
+.rbox.green{border-left-color:#10B981;background:linear-gradient(135deg,#ECFDF5,#F0FFF4)}
+.rbox.orange{border-left-color:#F59E0B;background:linear-gradient(135deg,#FFFBEB,#FEFCE8)}
+.rbox.red{border-left-color:#EF4444;background:linear-gradient(135deg,#FEF2F2,#FFF5F5)}
+
+/* EXAMPLE BOX */
+.ebox{background:#FFFBEB;border:2px dashed #FCD34D;border-radius:12px;padding:14px 16px;margin:10px 0}
+.ebox .e-q{font-size:1.4rem;direction:rtl;color:#D97706;font-weight:700}
+.ebox .e-a{font-size:1.3rem;direction:rtl;color:#059669;font-weight:700;margin-top:6px}
+.ebox .e-tr{font-size:.8rem;color:#999;font-weight:600;margin-top:2px}
+
+/* DIVIDER */
+.div{height:2px;background:linear-gradient(90deg,transparent,#DDD0FF,transparent);margin:18px 0}
+
+/* ===== GAME ENGINE ===== */
+.game-hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:8px}
+.game-hub-card{background:var(--card);border-radius:var(--r);padding:20px 14px;text-align:center;cursor:pointer;box-shadow:var(--shadow);transition:transform .2s;border:3px solid transparent}
+.game-hub-card:hover{transform:translateY(-4px)}
+.game-hub-card .ghc-icon{font-size:2.4rem;display:block;margin-bottom:8px}
+.game-hub-card h4{font-family:var(--fd);font-size:1rem;color:#222}
+.game-hub-card p{font-size:.73rem;color:#888;font-weight:600;margin-top:3px}
+.ghc-match{border-color:#3B82F6}.ghc-quiz{border-color:#10B981}.ghc-memory{border-color:#F59E0B}.ghc-angka{border-color:#EF4444}
+
+/* GAME AREA */
+.game-area{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);margin-top:4px}
+.game-title{font-family:var(--fd);font-size:1.35rem;color:#333;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.game-subtitle{font-size:.82rem;color:#888;font-weight:600;margin-bottom:18px}
+
+/* SCORE BAR */
+.sbar{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.sbar-prog{flex:1;height:11px;background:#EEE;border-radius:10px;overflow:hidden;min-width:80px}
+.sbar-fill{height:100%;background:linear-gradient(90deg,#8B5CF6,#3B82F6);border-radius:10px;transition:width .4s}
+.sbadge{background:linear-gradient(135deg,#FCD34D,#F59E0B);color:#fff;border-radius:20px;padding:5px 14px;font-weight:800;font-size:.85rem}
+.stext{font-weight:800;color:#777;font-size:.85rem;white-space:nowrap}
+
+/* ===== MATCH GAME ===== */
+/* Drag-drop word-to-image match */
+.match-wrap{display:flex;flex-direction:column;gap:16px}
+.match-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.match-target{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#F8F8FF;border:3px dashed #C4B5FD;border-radius:14px;flex:1;min-width:220px;min-height:64px;transition:border-color .2s,background .2s}
+.match-target.hover{border-color:#8B5CF6;background:#EDE9FE}
+.match-target.correct{border-color:#10B981;background:#D1FAE5;border-style:solid}
+.match-target.wrong{border-color:#EF4444;background:#FEE2E2;border-style:solid}
+.match-target .tgt-icon{font-size:2rem;margin-right:8px}
+.match-target .tgt-label{font-size:.82rem;color:#888;font-weight:700}
+.match-target .tgt-placed{font-size:1.1rem;direction:rtl;font-weight:700;color:#5B21B6}
+
+.match-words{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.match-word{background:linear-gradient(135deg,#5B21B6,#2563EB);color:#fff;border-radius:12px;padding:10px 18px;font-size:1.1rem;direction:rtl;font-weight:700;cursor:grab;user-select:none;transition:transform .15s,opacity .2s;box-shadow:0 3px 10px rgba(91,33,182,.25)}
+.match-word:hover{transform:scale(1.06)}
+.match-word.dragging{opacity:.5;transform:scale(1.1)}
+.match-word.used{opacity:.3;pointer-events:none;cursor:default}
+
+/* ===== QUIZ GAME ===== */
+.qcard{background:linear-gradient(135deg,#F5F0FF,#EEF2FF);border-radius:16px;padding:20px;margin-bottom:16px}
+.qcard .qnum{font-size:.75rem;color:#A78BFA;font-weight:800;margin-bottom:6px}
+.qcard .qtxt{font-size:1.05rem;font-weight:800;color:#333;line-height:1.5}
+.qcard .qicn{font-size:2.8rem;display:block;text-align:center;margin:10px 0}
+.qcard .qarab{font-size:1.8rem;direction:rtl;color:#5B21B6;font-weight:700;text-align:center;background:#fff;border-radius:12px;padding:12px;margin:10px 0}
+
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qopt{background:#F0F0F0;border:3px solid transparent;border-radius:12px;padding:13px 14px;font-family:var(--fb);font-weight:700;font-size:.9rem;cursor:pointer;text-align:left;color:#333;transition:all .18s;display:flex;align-items:center;gap:8px}
+.qopt:hover:not(:disabled){border-color:#8B5CF6;background:#F5F0FF}
+.qopt.correct{background:#D1FAE5;border-color:#10B981;color:#065F46}
+.qopt.wrong{background:#FEE2E2;border-color:#EF4444;color:#7F1D1D}
+.qopt:disabled{cursor:default}
+.qopt .opt-icon{font-size:1.4rem}
+
+.qfb{margin-top:12px;padding:12px 16px;border-radius:12px;font-weight:700;display:none}
+.qfb.show{display:block}
+.qfb.ok{background:#D1FAE5;color:#065F46}
+.qfb.no{background:#FEE2E2;color:#7F1D1D}
+
+.btn-next{margin-top:14px;background:linear-gradient(135deg,#5B21B6,#2563EB);color:#fff;border:none;border-radius:12px;padding:13px 28px;font-family:var(--fb);font-weight:800;font-size:.95rem;cursor:pointer;display:none;transition:transform .15s}
+.btn-next:hover{transform:translateY(-2px)}
+.btn-next.show{display:inline-block}
+
+/* ===== MEMORY GAME ===== */
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mc{aspect-ratio:1;perspective:600px;cursor:pointer}
+.mc-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .4s;border-radius:12px}
+.mc.flipped .mc-inner,.mc.matched .mc-inner{transform:rotateY(180deg)}
+.mc.matched .mc-back{background:linear-gradient(135deg,#D1FAE5,#A7F3D0);border-color:#10B981}
+.mcf,.mcb{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.mcf{background:linear-gradient(135deg,#5B21B6,#2563EB);color:#fff;font-size:1.5rem}
+.mcb{background:#F5F0FF;transform:rotateY(180deg);border:2px solid #DDD0FF;flex-direction:column;gap:3px;padding:6px}
+.mcb .mb-icon{font-size:1.4rem}
+.mcb .mb-arab{font-size:.85rem;direction:rtl;font-weight:700;color:#333}
+.mcb .mb-arti{font-size:.62rem;color:#8B5CF6;font-weight:700}
+
+/* ===== ANGKA GAME ===== */
+.angka-display{background:linear-gradient(135deg,#5B21B6,#2563EB);color:#fff;border-radius:var(--r);padding:28px;text-align:center;margin-bottom:18px}
+.angka-num{font-family:var(--fd);font-size:5rem;line-height:1}
+.angka-hint{font-size:.9rem;opacity:.8;font-weight:700;margin-top:4px}
+.aopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aopt{background:var(--card);border:3px solid #E0E0E0;border-radius:14px;padding:14px;text-align:center;cursor:pointer;font-family:var(--fb);font-weight:700;transition:all .2s}
+.aopt .ao-arab{font-size:1.4rem;direction:rtl;color:#333;display:block}
+.aopt .ao-latin{font-size:.75rem;color:#999;display:block;margin-top:2px}
+.aopt:hover:not(:disabled){border-color:#FCD34D;background:#FFFBEB}
+.aopt.correct{border-color:#10B981;background:#D1FAE5}
+.aopt.wrong{border-color:#EF4444;background:#FEE2E2}
+.aopt:disabled{cursor:default}
+
+/* ===== EVALUASI ===== */
+.eval-intro{background:linear-gradient(135deg,#FEF3C7,#FFF);border-radius:var(--r);padding:28px;text-align:center;box-shadow:var(--shadow)}
+.eval-intro h3{font-family:var(--fd);font-size:1.5rem;color:#92400E;margin-bottom:8px}
+.eval-intro p{color:#B45309;font-size:.9rem;font-weight:600}
+.eval-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.eval-card{background:var(--card);border-radius:var(--r);padding:22px;text-align:center;cursor:pointer;box-shadow:var(--shadow);transition:transform .2s;border-top:5px solid}
+.eval-card:hover{transform:translateY(-4px)}
+.eval-card h4{font-family:var(--fd);font-size:1.1rem;color:#333;margin-top:8px}
+.eval-card p{font-size:.75rem;color:#999;font-weight:600;margin-top:4px}
+.ec-s1{border-color:#3B82F6}.ec-s2{border-color:#10B981}
+
+/* RESULT */
+.result{text-align:center;padding:32px 16px;display:none}
+.result.show{display:block}
+.res-emoji{font-size:4.5rem;display:block;margin-bottom:12px}
+.result h2{font-family:var(--fd);font-size:1.9rem;color:#333}
+.res-score{font-family:var(--fd);font-size:3.8rem;color:#5B21B6}
+.result p{color:#888;font-size:.92rem;margin-top:6px}
+.stars{font-size:1.4rem;margin-top:8px}
+.btn-restart{margin-top:18px;background:linear-gradient(135deg,#FCD34D,#F59E0B);color:#fff;border:none;border-radius:14px;padding:13px 32px;font-family:var(--fb);font-weight:800;font-size:.98rem;cursor:pointer;transition:transform .15s;box-shadow:0 4px 14px rgba(245,158,11,.4)}
+.btn-restart:hover{transform:translateY(-2px)}
+.btn-play{display:block;width:100%;max-width:300px;margin:18px auto 0;background:linear-gradient(135deg,#5B21B6,#2563EB);color:#fff;border:none;border-radius:14px;padding:14px;font-family:var(--fb);font-weight:800;font-size:1rem;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 16px rgba(91,33,182,.35)}
+.btn-play:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(91,33,182,.45)}
+
+/* PERCAKAPAN */
+.sc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.sc-btn{background:var(--card);border:3px solid #E0E0E0;border-radius:14px;padding:16px 12px;cursor:pointer;text-align:left;transition:all .2s;font-family:var(--fb)}
+.sc-btn:hover,.sc-btn.active{border-color:#3B82F6;background:#EFF6FF}
+.sc-btn .sb-icon{font-size:1.8rem;display:block;margin-bottom:6px}
+.sc-btn .sb-title{font-weight:800;color:#333;font-size:.88rem}
+.sc-btn .sb-sub{font-size:.72rem;color:#888;margin-top:2px}
+
+.chatbox{background:linear-gradient(180deg,#EFF6FF,#F5F0FF);border-radius:var(--r);padding:18px;min-height:260px;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.cmsg{display:flex;gap:8px;align-items:flex-end}
+.cmsg.user{flex-direction:row-reverse}
+.cav{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.cav.r{background:linear-gradient(135deg,#5B21B6,#2563EB)}
+.cav.u{background:linear-gradient(135deg,#FCD34D,#F59E0B)}
+.cbub{background:#fff;border-radius:14px 14px 14px 4px;padding:11px 14px;max-width:78%;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.cmsg.user .cbub{border-radius:14px 14px 4px 14px;background:#5B21B6;color:#fff}
+.cbub .b-arab{font-size:1.2rem;direction:rtl;font-weight:700}
+.cbub .b-tr{font-size:.74rem;color:#aaa;margin-top:3px}
+.cmsg.user .cbub .b-tr{color:rgba(255,255,255,.65)}
+
+.chat-opts{display:flex;flex-wrap:wrap;gap:8px}
+.copt{background:#fff;border:2px solid #3B82F6;border-radius:20px;padding:9px 16px;font-family:var(--fb);font-weight:700;font-size:.82rem;cursor:pointer;color:#1D4ED8;transition:all .2s;display:flex;flex-direction:column;align-items:center}
+.copt:hover{background:#3B82F6;color:#fff}
+.copt .co-arab{font-size:1rem;direction:rtl;font-weight:700}
+.copt .co-arti{font-size:.68rem;opacity:.75}
+
+@media(max-width:480px){
+  .qopts,.aopts,.match-row{grid-template-columns:1fr}
+  .mem-grid{grid-template-columns:repeat(4,1fr);gap:5px}
+  .eval-cards{grid-template-columns:1fr}
+  nav{gap:4px;padding:0 10px}
+  .nb{padding:6px 8px;font-size:.72rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">🌙 Arab<span>5</span></div>
+  <button class="nb active" onclick="goHome()">🏠 Home</button>
+  <button class="nb" id="nb-sem1" onclick="showSem(1)">📗 Sem. 1</button>
+  <button class="nb" id="nb-sem2" onclick="showSem(2)">📘 Sem. 2</button>
+  <button class="nb" id="nb-eval" onclick="showEval()">🏆 Evaluasi</button>
+  <button class="nb" id="nb-chat" onclick="showSec('percakapan')">💬 Bicara</button>
+</nav>
+
+<main>
+
+<!-- ===== HOME ===== -->
+<div id="home" class="sec active">
+  <div class="hero">
+    <span class="hero-icon">🌙</span>
+    <h1>Belajar Bahasa Arab<br>Kelas 5 SD</h1>
+    <p>Pilih bab untuk mulai belajar! ✨</p>
+  </div>
+  <div class="chapter-grid">
+    <div class="chapter-card cc1" onclick="openChapter(1)">
+      <span class="cc-icon">🏫</span>
+      <span class="cc-badge">Sem 1 · Bab 1</span>
+      <h3>Lingkungan Sekolah</h3>
+      <p>Isim Isyarah هُنَا / هُنَاكَ</p>
+    </div>
+    <div class="chapter-card cc2" onclick="openChapter(2)">
+      <span class="cc-icon">👷</span>
+      <span class="cc-badge">Sem 1 · Bab 2</span>
+      <h3>Profesi</h3>
+      <p>Dhamir Munfasil + مَنْ</p>
+    </div>
+    <div class="chapter-card cc3" onclick="openChapter(3)">
+      <span class="cc-icon">✅</span>
+      <span class="cc-badge">Sem 1 · Bab 3</span>
+      <h3>Tanya Ya/Tidak</h3>
+      <p>هَلْ + نَعَمْ / لَا</p>
+    </div>
+    <div class="chapter-card cc4" onclick="openChapter(4)">
+      <span class="cc-icon">📍</span>
+      <span class="cc-badge">Sem 2 · Bab 1</span>
+      <h3>Letak Benda</h3>
+      <p>Zharful Makān + أَيْنَ</p>
+    </div>
+    <div class="chapter-card cc5" onclick="openChapter(5)">
+      <span class="cc-icon">⏰</span>
+      <span class="cc-badge">Sem 2 · Bab 2</span>
+      <h3>Waktu & Jam</h3>
+      <p>السَّاعَة + كَمِ الآن؟</p>
+    </div>
+    <div class="chapter-card cc6" onclick="showEval()">
+      <span class="cc-icon">🏆</span>
+      <span class="cc-badge" style="background:#EC4899">Evaluasi</span>
+      <h3>Evaluasi Semester</h3>
+      <p>Uji semua materi!</p>
+    </div>
+    <div class="chapter-card cc7" onclick="showSec('percakapan');setScenario('sekolah')">
+      <span class="cc-icon">💬</span>
+      <span class="cc-badge" style="background:#06B6D4">Latihan</span>
+      <h3>Percakapan</h3>
+      <p>Simulasi dialog Arab</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHAPTER PAGE ===== -->
+<div id="chapter" class="sec">
+  <div class="ph">
+    <button class="back-btn" onclick="goHome()">← Kembali</button>
+    <h2 id="ch-title">Bab 1</h2>
+  </div>
+  <div class="tabs" id="ch-tabs"></div>
+  <div id="ch-content"></div>
+</div>
+
+<!-- ===== EVALUASI ===== -->
+<div id="evaluasi" class="sec">
+  <div class="ph">
+    <button class="back-btn" onclick="goHome()">← Kembali</button>
+    <h2>🏆 Evaluasi</h2>
+  </div>
+  <div class="eval-intro">
+    <h3>Uji Semua Kemampuanmu!</h3>
+    <p>Pilih evaluasi untuk semester yang ingin kamu uji. Soal mencakup semua bab dalam semester tersebut.</p>
+  </div>
+  <div class="eval-cards">
+    <div class="eval-card ec-s1" onclick="startEval(1)">
+      <span style="font-size:2.5rem">📗</span>
+      <h4>Evaluasi Semester 1</h4>
+      <p>Isim Isyarah · Dhamir · هَلْ</p>
+      <button class="btn-play" style="margin-top:12px;font-size:.85rem;padding:10px">Mulai Evaluasi ▶</button>
+    </div>
+    <div class="eval-card ec-s2" onclick="startEval(2)">
+      <span style="font-size:2.5rem">📘</span>
+      <h4>Evaluasi Semester 2</h4>
+      <p>Zharful Makān · Jam</p>
+      <button class="btn-play" style="margin-top:12px;font-size:.85rem;padding:10px">Mulai Evaluasi ▶</button>
+    </div>
+  </div>
+
+  <div id="eval-play" style="display:none;margin-top:20px">
+    <div class="game-area">
+      <div class="sbar">
+        <div class="sbar-prog"><div class="sbar-fill" id="ep-fill" style="width:0%"></div></div>
+        <div class="stext" id="ep-txt">0/15</div>
+        <div class="sbadge">⭐ <span id="ep-score">0</span></div>
+      </div>
+      <div id="ep-q"></div>
+      <div class="qfb" id="ep-fb"></div>
+      <button class="btn-next" id="ep-next" onclick="nextEvalQ()">Lanjut →</button>
+    </div>
+    <div class="result" id="ep-result">
+      <span class="res-emoji" id="ep-emoji">🏆</span>
+      <h2>Evaluasi Selesai!</h2>
+      <div class="res-score"><span id="ep-final">0</span>/15</div>
+      <p id="ep-msg"></p>
+      <div class="stars" id="ep-stars"></div>
+      <button class="btn-restart" onclick="showEval()">🔄 Coba Lagi</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PERCAKAPAN ===== -->
+<div id="percakapan" class="sec">
+  <div class="ph">
+    <button class="back-btn" onclick="goHome()">← Kembali</button>
+    <h2>💬 Percakapan</h2>
+  </div>
+  <div class="sc-grid">
+    <button class="sc-btn active" id="sc-sekolah" onclick="setScenario('sekolah')"><span class="sb-icon">🏫</span><div class="sb-title">Di Sekolah</div><div class="sb-sub">هُنَا / هُنَاكَ</div></button>
+    <button class="sc-btn" id="sc-profesi" onclick="setScenario('profesi')"><span class="sb-icon">👷</span><div class="sb-title">Profesi</div><div class="sb-sub">مَنْ + Dhamir</div></button>
+    <button class="sc-btn" id="sc-hal" onclick="setScenario('hal')"><span class="sb-icon">✅</span><div class="sb-title">Konfirmasi</div><div class="sb-sub">هَلْ + نَعَمْ/لَا</div></button>
+    <button class="sc-btn" id="sc-letak" onclick="setScenario('letak')"><span class="sb-icon">📍</span><div class="sb-title">Letak Benda</div><div class="sb-sub">أَيْنَ + Zarf</div></button>
+  </div>
+  <div class="chatbox" id="chatbox"></div>
+  <div class="chat-opts" id="chat-opts"></div>
+</div>
+
+</main>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+
+const DATA = {
+  ch1: {
+    title:'🏫 Lingkungan Sekolah',
+    sem:1,
+    kosakata:[
+      {icon:'🏫',arab:'مَدْرَسَة',latin:'madrasah',arti:'sekolah'},
+      {icon:'🕌',arab:'مَسْجِد',latin:'masjid',arti:'masjid'},
+      {icon:'📚',arab:'مَكْتَبَة',latin:'maktabah',arti:'perpustakaan'},
+      {icon:'🏛️',arab:'فَصْل',latin:'fashl',arti:'kelas'},
+      {icon:'⚽',arab:'مَلْعَب',latin:"mal'ab",arti:'lapangan'},
+      {icon:'🌿',arab:'سَاحَة',latin:'sahah',arti:'halaman'},
+      {icon:'🚪',arab:'بَوَّابَة',latin:'bawwabah',arti:'gerbang'},
+      {icon:'🚽',arab:'حَمَّام',latin:'hammam',arti:'kamar kecil'},
+      {icon:'👦',arab:'تِلْمِيذ',latin:'tilmidz',arti:'siswa (lk)'},
+      {icon:'👧',arab:'تِلْمِيذَة',latin:'tilmidzah',arti:'siswi (pr)'},
+      {icon:'👨‍🏫',arab:'مُدَرِّس',latin:'mudarris',arti:'guru (lk)'},
+      {icon:'👩‍🏫',arab:'مُدَرِّسَة',latin:'mudarrisah',arti:'guru (pr)'},
+    ],
+    matchSets:[
+      {icon:'🏫',arab:'مَدْرَسَة',arti:'sekolah'},{icon:'🕌',arab:'مَسْجِد',arti:'masjid'},
+      {icon:'📚',arab:'مَكْتَبَة',arti:'perpustakaan'},{icon:'⚽',arab:'مَلْعَب',arti:'lapangan'},
+      {icon:'🚪',arab:'بَوَّابَة',arti:'gerbang'},{icon:'🚽',arab:'حَمَّام',arti:'kamar kecil'},
+    ],
+    quiz:[
+      {q:'Apa arti dari kata berikut?',arab:'هُنَا',icon:'',opts:['Di sana','Di sini','Di mana','Di depan'],ans:1},
+      {q:'Apa arti dari kata berikut?',arab:'هُنَاكَ',icon:'',opts:['Di sini','Di dalam','Di sana','Di belakang'],ans:2},
+      {q:'Kata Arab dari gambar ini adalah...',arab:'',icon:'📚',opts:['مَسْجِد','مَكْتَبَة','مَلْعَب','فَصْل'],ans:1},
+      {q:'Kata Arab dari gambar ini adalah...',arab:'',icon:'🕌',opts:['مَدْرَسَة','حَمَّام','مَسْجِد','سَاحَة'],ans:2},
+      {q:'Kata Arab dari gambar ini adalah...',arab:'',icon:'🏫',opts:['مَكْتَبَة','مَدْرَسَة','فَصْل','بَوَّابَة'],ans:1},
+      {q:'مَا هُنَا؟ digunakan untuk menanyakan...',arab:'مَا هُنَا؟',icon:'',opts:['Siapa di sini','Apa yang ada di sini','Di mana letaknya','Apakah ada di sini'],ans:1},
+      {q:'Jawaban yang tepat untuk "مَا هُنَاكَ؟" adalah...',arab:'',icon:'',opts:['هُنَا مَدْرَسَة','هُنَاكَ مَدْرَسَة','مَا هُنَاكَ؟','مَنْ هُنَاكَ'],ans:1},
+    ]
+  },
+  ch2:{
+    title:'👷 Profesi',
+    sem:1,
+    kosakata:[
+      {icon:'👨‍⚕️',arab:'طَبِيب',latin:'thabib',arti:'dokter (lk)'},
+      {icon:'👩‍⚕️',arab:'طَبِيبَة',latin:'thabibah',arti:'dokter (pr)'},
+      {icon:'👨‍🌾',arab:'فَلَّاح',latin:'fallah',arti:'petani (lk)'},
+      {icon:'👩‍🌾',arab:'فَلَّاحَة',latin:'fallahah',arti:'petani (pr)'},
+      {icon:'👨‍💼',arab:'تَاجِر',latin:'tajir',arti:'pedagang (lk)'},
+      {icon:'👩‍💼',arab:'تَاجِرَة',latin:'tajirah',arti:'pedagang (pr)'},
+      {icon:'👨‍💻',arab:'مُوَظَّف',latin:'muwadzaf',arti:'pegawai (lk)'},
+      {icon:'👩‍💻',arab:'مُوَظَّفَة',latin:'muwadzafah',arti:'pegawai (pr)'},
+      {icon:'🚗',arab:'سَائِق',latin:'saiq',arti:'sopir (lk)'},
+      {icon:'🚕',arab:'سَائِقَة',latin:'saiqah',arti:'sopir (pr)'},
+      {icon:'👨‍🍳',arab:'طَبَّاخ',latin:'tabbakh',arti:'koki (lk)'},
+      {icon:'👩‍🍳',arab:'طَبَّاخَة',latin:'tabbakhah',arti:'koki (pr)'},
+    ],
+    dhamir:[
+      {icon:'🙋',arab:'أَنَا',arti:'Saya'},
+      {icon:'👦',arab:'أَنْتَ',arti:'Kamu (lk)'},
+      {icon:'👧',arab:'أَنْتِ',arti:'Kamu (pr)'},
+      {icon:'👨',arab:'هُوَ',arti:'Dia (lk)'},
+      {icon:'👩',arab:'هِيَ',arti:'Dia (pr)'},
+    ],
+    matchSets:[
+      {icon:'👨‍⚕️',arab:'طَبِيب',arti:'dokter (lk)'},{icon:'👨‍🌾',arab:'فَلَّاح',arti:'petani (lk)'},
+      {icon:'👩‍💼',arab:'تَاجِرَة',arti:'pedagang (pr)'},{icon:'👨‍💻',arab:'مُوَظَّف',arti:'pegawai (lk)'},
+      {icon:'👨‍🍳',arab:'طَبَّاخ',arti:'koki (lk)'},{icon:'🚕',arab:'سَائِقَة',arti:'sopir (pr)'},
+    ],
+    quiz:[
+      {q:'Apa arti dhamir berikut?',arab:'أَنَا',icon:'',opts:['Kamu','Dia','Saya','Kami'],ans:2},
+      {q:'Apa arti dhamir berikut?',arab:'هُوَ',icon:'',opts:['Dia (pr)','Dia (lk)','Saya','Kamu (lk)'],ans:1},
+      {q:'Kata Arab dari gambar ini adalah...',arab:'',icon:'👨‍⚕️',opts:['فَلَّاح','طَبِيبَة','طَبِيب','تَاجِر'],ans:2},
+      {q:'Kata Arab dari gambar ini adalah...',arab:'',icon:'👩‍🍳',opts:['طَبَّاخ','طَبَّاخَة','سَائِقَة','مُوَظَّفَة'],ans:1},
+      {q:'Kalimat "Dia seorang guru (pr)" dalam Arab adalah...',arab:'',icon:'',opts:['هُوَ مُدَرِّس','هِيَ مُدَرِّسَة','أَنَا مُدَرِّسَة','أَنْتِ مُدَرِّسَة'],ans:1},
+      {q:'مَنْ digunakan untuk menanyakan...',arab:'مَنْ',icon:'',opts:['Benda','Tempat','Orang','Waktu'],ans:2},
+      {q:'Terjemahan "Saya seorang siswa" adalah...',arab:'',icon:'',opts:['هُوَ تِلْمِيذ','أَنْتَ تِلْمِيذ','أَنَا تِلْمِيذ','هِيَ تِلْمِيذَة'],ans:2},
+    ]
+  },
+  ch3:{
+    title:'✅ Tanya Ya/Tidak',
+    sem:1,
+    matchSets:[
+      {icon:'🙋',arab:'نَعَمْ',arti:'Ya'},{icon:'❌',arab:'لَا',arti:'Tidak'},
+      {icon:'❓',arab:'هَلْ',arti:'Apakah'},{icon:'👨‍⚕️',arab:'طَبِيب',arti:'dokter (lk)'},
+      {icon:'👩‍🌾',arab:'فَلَّاحَة',arti:'petani (pr)'},{icon:'👨‍🍳',arab:'طَبَّاخ',arti:'koki (lk)'},
+    ],
+    quiz:[
+      {q:'هَلْ artinya...',arab:'هَلْ',icon:'',opts:['Siapa','Apakah','Di mana','Apa'],ans:1},
+      {q:'Jawaban "Ya" dalam Arab adalah...',arab:'',icon:'',opts:['لَا','هَلْ','نَعَمْ','مَنْ'],ans:2},
+      {q:'Jawaban "Tidak" dalam Arab adalah...',arab:'',icon:'',opts:['نَعَمْ','هَلْ','مَنْ','لَا'],ans:3},
+      {q:'Kalimat untuk bertanya "Apakah dia guru (lk)?" adalah...',arab:'',icon:'',opts:['مَنْ هُوَ مُدَرِّس؟','هَلْ هُوَ مُدَرِّس؟','هَلْ هِيَ مُدَرِّس؟','أَيْنَ هُوَ مُدَرِّس؟'],ans:1},
+      {q:'Arti dari kalimat berikut adalah...',arab:'هَلْ هِيَ طَبِيبَة؟',icon:'',opts:['Siapa dia dokter?','Di mana dokter?','Apakah dia dokter (pr)?','Dia seorang dokter'],ans:2},
+      {q:'Pola kalimat هَلْ yang benar adalah...',arab:'',icon:'',opts:['هَلْ + اسم + ضمير','هَلْ + ضمير + اسم','ضمير + هَلْ + اسم','اسم + ضمير + هَلْ'],ans:1},
+      {q:'Jawaban benar untuk "هَلْ هُوَ فَلَّاح؟" jika DIA BUKAN petani adalah...',arab:'',icon:'',opts:['نَعَمْ، هُوَ فَلَّاح','لَا، هُوَ طَبِيب','هَلْ هُوَ طَبِيب','نَعَمْ، هِيَ فَلَّاحَة'],ans:1},
+    ]
+  },
+  ch4:{
+    title:'📍 Letak Benda',
+    sem:2,
+    kosakata:[
+      {icon:'📦',arab:'فِي',latin:'fi',arti:'di dalam'},
+      {icon:'⬆️',arab:'فَوْقَ',latin:'fauqa',arti:'di atas'},
+      {icon:'🔼',arab:'عَلَى',latin:"'ala",arti:'di atas (menempel)'},
+      {icon:'⬇️',arab:'تَحْتَ',latin:'tahta',arti:'di bawah'},
+      {icon:'➡️',arab:'أَمَامَ',latin:'amama',arti:'di depan'},
+      {icon:'⬅️',arab:'وَرَاءَ',latin:'waraa',arti:'di belakang'},
+      {icon:'↔️',arab:'جَانِبَ',latin:'janiba',arti:'di samping'},
+      {icon:'🏠',arab:'بَيْت',latin:'bait',arti:'rumah'},
+      {icon:'🛏️',arab:'غُرْفَة',latin:'ghurfah',arti:'kamar'},
+      {icon:'🍳',arab:'مَطْبَخ',latin:'mathbakh',arti:'dapur'},
+      {icon:'🛌',arab:'فِرَاش',latin:'firasy',arti:'kasur'},
+      {icon:'🧊',arab:'ثَلَّاجَة',latin:'tsallajah',arti:'kulkas'},
+    ],
+    matchSets:[
+      {icon:'📦',arab:'فِي',arti:'di dalam'},{icon:'⬆️',arab:'فَوْقَ',arti:'di atas'},
+      {icon:'⬇️',arab:'تَحْتَ',arti:'di bawah'},{icon:'➡️',arab:'أَمَامَ',arti:'di depan'},
+      {icon:'⬅️',arab:'وَرَاءَ',arti:'di belakang'},{icon:'↔️',arab:'جَانِبَ',arti:'di samping'},
+    ],
+    quiz:[
+      {q:'فِي artinya...',arab:'فِي',icon:'',opts:['Di atas','Di dalam','Di depan','Di belakang'],ans:1},
+      {q:'تَحْتَ artinya...',arab:'تَحْتَ',icon:'',opts:['Di samping','Di atas','Di dalam','Di bawah'],ans:3},
+      {q:'أَمَامَ artinya...',arab:'أَمَامَ',icon:'',opts:['Di belakang','Di dalam','Di depan','Di samping'],ans:2},
+      {q:'أَيْنَ digunakan untuk menanyakan...',arab:'أَيْنَ',icon:'',opts:['Siapa','Apa','Di mana','Apakah'],ans:2},
+      {q:'"Pena di atas meja" dalam Arab adalah...',arab:'',icon:'',opts:['الْقَلَمُ تَحْتَ الْمَكْتَب','الْقَلَمُ فَوْقَ الْمَكْتَب','الْقَلَمُ فِي الْحَقِيبَة','الْمَكْتَبُ فَوْقَ الْقَلَم'],ans:1},
+      {q:'"Pena di dalam tas" dalam Arab adalah...',arab:'',icon:'',opts:['الْقَلَمُ فَوْقَ الْمَكْتَب','الْقَلَمُ أَمَامَ الْحَقِيبَة','الْقَلَمُ فِي الْحَقِيبَة','الْحَقِيبَة فِي الْقَلَم'],ans:2},
+      {q:'وَرَاءَ artinya...',arab:'وَرَاءَ',icon:'',opts:['Di depan','Di belakang','Di samping','Di atas'],ans:1},
+    ]
+  },
+  ch5:{
+    title:'⏰ Waktu & Jam',
+    sem:2,
+    kosakata:[
+      {icon:'🕐',arab:'السَّاعَةُ الوَاحِدَة',latin:"as-sa'ah al-wahidah",arti:'Jam 1'},
+      {icon:'🕑',arab:'السَّاعَةُ الثَّانِيَة',latin:"as-sa'ah ats-tsaniyah",arti:'Jam 2'},
+      {icon:'🕒',arab:'السَّاعَةُ الثَّالِثَة',latin:"as-sa'ah ats-tsalitsah",arti:'Jam 3'},
+      {icon:'🕓',arab:'السَّاعَةُ الرَّابِعَة',latin:"as-sa'ah ar-rabi'ah",arti:'Jam 4'},
+      {icon:'🕔',arab:'السَّاعَةُ الخَامِسَة',latin:"as-sa'ah al-khamisah",arti:'Jam 5'},
+      {icon:'🕕',arab:'السَّاعَةُ السَّادِسَة',latin:"as-sa'ah as-sadisah",arti:'Jam 6'},
+      {icon:'🕖',arab:'السَّاعَةُ السَّابِعَة',latin:"as-sa'ah as-sabi'ah",arti:'Jam 7'},
+      {icon:'🕗',arab:'السَّاعَةُ الثَّامِنَة',latin:"as-sa'ah ats-tsaminah",arti:'Jam 8'},
+    ],
+    angkaData:[
+      {n:1,arab:'وَاحِد',latin:'wahid'},{n:2,arab:'اثْنَان',latin:'itsnan'},
+      {n:3,arab:'ثَلَاثَة',latin:'tsalatsah'},{n:4,arab:'أَرْبَعَة',latin:"arba'ah"},
+      {n:5,arab:'خَمْسَة',latin:'khamsah'},{n:6,arab:'سِتَّة',latin:'sittah'},
+      {n:7,arab:'سَبْعَة',latin:"sab'ah"},{n:8,arab:'ثَمَانِيَة',latin:'tsamaniyah'},
+      {n:9,arab:'تِسْعَة',latin:"tis'ah"},{n:10,arab:'عَشَرَة',latin:"'asyarah"},
+      {n:11,arab:'أَحَدَ عَشَر',latin:"ahada 'asyar"},{n:12,arab:'اثْنَا عَشَر',latin:"itsnaa 'asyar"},
+      {n:13,arab:'ثَلَاثَةَ عَشَر',latin:"tsalatsata 'asyar"},{n:14,arab:'أَرْبَعَةَ عَشَر',latin:"arba'ata 'asyar"},
+      {n:15,arab:'خَمْسَةَ عَشَر',latin:"khamsata 'asyar"},{n:16,arab:'سِتَّةَ عَشَر',latin:"sittata 'asyar"},
+      {n:17,arab:'سَبْعَةَ عَشَر',latin:"sab'ata 'asyar"},{n:18,arab:'ثَمَانِيَةَ عَشَر',latin:"tsamaniyata 'asyar"},
+      {n:19,arab:'تِسْعَةَ عَشَر',latin:"tis'ata 'asyar"},{n:20,arab:'عِشْرُون',latin:"'isyrun"},
+    ],
+    matchSets:[
+      {icon:'🕐',arab:'الوَاحِدَة',arti:'Jam 1'},{icon:'🕒',arab:'الثَّالِثَة',arti:'Jam 3'},
+      {icon:'🕔',arab:'الخَامِسَة',arti:'Jam 5'},{icon:'🕖',arab:'السَّابِعَة',arti:'Jam 7'},
+      {icon:'🕑',arab:'الثَّانِيَة',arti:'Jam 2'},{icon:'🕗',arab:'الثَّامِنَة',arti:'Jam 8'},
+    ],
+    quiz:[
+      {q:'كَمِ السَّاعَةُ الآن؟ artinya...',arab:'كَمِ السَّاعَةُ الآن؟',icon:'',opts:['Di mana jam','Siapa yang pegang jam','Jam berapa sekarang','Apakah sudah jam'],ans:2},
+      {q:'تَمَامًا artinya...',arab:'تَمَامًا',icon:'',opts:['Setengah','Seperempat','Kurang','Tepat'],ans:3},
+      {q:'الرُّبُع artinya...',arab:'الرُّبُع',icon:'',opts:['Setengah','Seperempat','Menit','Tepat'],ans:1},
+      {q:'النِّصْف artinya...',arab:'النِّصْف',icon:'',opts:['Seperempat','Kurang','Setengah','Tepat'],ans:2},
+      {q:'"Jam tiga tepat" dalam Arab adalah...',arab:'',icon:'🕒',opts:['الآن السَّاعَةُ الثَّالِثَةُ تَمَامًا','الآن السَّاعَةُ الثَّانِيَةُ تَمَامًا','الآن السَّاعَةُ الرَّابِعَة','الآن السَّاعَةُ الخَامِسَة'],ans:0},
+      {q:'إِلَّا dalam jam digunakan untuk...',arab:'إِلَّا',icon:'',opts:['Tepat','Lewat','Kurang','Sekarang'],ans:2},
+      {q:'"Jam tujuh lewat seperempat" dalam Arab adalah...',arab:'',icon:'',opts:['الآن السَّاعَةُ السَّابِعَةُ وَالرُّبُع','الآن السَّاعَةُ السَّادِسَةُ وَالرُّبُع','الآن السَّاعَةُ السَّابِعَةُ إِلَّا الرُّبُع','الآن السَّاعَةُ الثَّامِنَةُ وَالرُّبُع'],ans:0},
+    ]
+  }
+};
+
+// EVALUASI SOAL
+const evalQ = {
+  1:[
+    {q:'Apa arti هُنَا?',arab:'هُنَا',icon:'',opts:['Di sana','Di sini','Di mana','Di atas'],ans:1},
+    {q:'Apa arti هُنَاكَ?',arab:'هُنَاكَ',icon:'',opts:['Di sini','Di sana','Di mana','Di bawah'],ans:1},
+    {q:'Kata Arab dari gambar ini...',arab:'',icon:'📚',opts:['مَسْجِد','مَكْتَبَة','مَلْعَب','حَمَّام'],ans:1},
+    {q:'مَا digunakan untuk menanyakan...',arab:'مَا',icon:'',opts:['Orang','Benda','Tempat','Waktu'],ans:1},
+    {q:'Arti أَنَا adalah...',arab:'أَنَا',icon:'',opts:['Kamu','Dia','Saya','Kami'],ans:2},
+    {q:'Arti هِيَ adalah...',arab:'هِيَ',icon:'',opts:['Dia (lk)','Saya','Dia (pr)','Kamu (pr)'],ans:2},
+    {q:'Kata Arab dari gambar ini...',arab:'',icon:'👨‍⚕️',opts:['فَلَّاح','طَبِيب','تَاجِر','مُوَظَّف'],ans:1},
+    {q:'مَنْ digunakan untuk menanyakan...',arab:'مَنْ',icon:'',opts:['Benda','Tempat','Waktu','Orang'],ans:3},
+    {q:'هَلْ artinya...',arab:'هَلْ',icon:'',opts:['Siapa','Di mana','Apakah','Apa'],ans:2},
+    {q:'Jawaban Ya dalam Arab...',arab:'',icon:'',opts:['لَا','نَعَمْ','هَلْ','مَنْ'],ans:1},
+    {q:'"Dia seorang guru (pr)" dalam Arab...',arab:'',icon:'',opts:['هُوَ مُدَرِّس','هِيَ مُدَرِّسَة','أَنَا مُدَرِّسَة','أَنْتِ مُدَرِّسَة'],ans:1},
+    {q:'Arti كalimat: هَلْ هُوَ طَبِيب؟',arab:'هَلْ هُوَ طَبِيب؟',icon:'',opts:['Siapa dia dokter?','Apakah dia dokter?','Di mana dokter?','Dia seorang dokter'],ans:1},
+    {q:'Kata Arab dari gambar...',arab:'',icon:'🏫',opts:['مَكْتَبَة','مَسْجِد','مَدْرَسَة','فَصْل'],ans:2},
+    {q:'Jawaban benar "هَلْ أَنْتَ تِلْمِيذ؟" (Iya)...',arab:'',icon:'',opts:['لَا، أَنَا مُدَرِّس','نَعَمْ، أَنَا تِلْمِيذ','نَعَمْ، هُوَ تِلْمِيذ','هَلْ أَنَا تِلْمِيذ'],ans:1},
+    {q:'Dhamir untuk "Kamu (lk)" adalah...',arab:'',icon:'',opts:['أَنَا','أَنْتِ','أَنْتَ','هُوَ'],ans:2},
+  ],
+  2:[
+    {q:'فِي artinya...',arab:'فِي',icon:'',opts:['Di atas','Di dalam','Di depan','Di belakang'],ans:1},
+    {q:'فَوْقَ artinya...',arab:'فَوْقَ',icon:'',opts:['Di bawah','Di depan','Di atas','Di samping'],ans:2},
+    {q:'تَحْتَ artinya...',arab:'تَحْتَ',icon:'',opts:['Di atas','Di dalam','Di depan','Di bawah'],ans:3},
+    {q:'أَيْنَ digunakan untuk menanyakan...',arab:'أَيْنَ',icon:'',opts:['Siapa','Apa','Di mana','Apakah'],ans:2},
+    {q:'"Pena di dalam tas" dalam Arab...',arab:'',icon:'',opts:['الْقَلَمُ فَوْقَ الْحَقِيبَة','الْقَلَمُ فِي الْحَقِيبَة','الْحَقِيبَة فِي الْقَلَم','الْقَلَمُ تَحْتَ الْمَكْتَب'],ans:1},
+    {q:'كَمِ السَّاعَةُ الآن؟ artinya...',arab:'كَمِ السَّاعَةُ الآن؟',icon:'',opts:['Di mana jam','Siapa yang pegang jam','Jam berapa sekarang','Apakah sudah jam'],ans:2},
+    {q:'تَمَامًا artinya...',arab:'تَمَامًا',icon:'',opts:['Setengah','Seperempat','Kurang','Tepat'],ans:3},
+    {q:'الرُّبُع artinya...',arab:'الرُّبُع',icon:'',opts:['Setengah','Seperempat','Menit','Tepat'],ans:1},
+    {q:'"Jam lima tepat" dalam Arab...',arab:'',icon:'🕔',opts:['الآن السَّاعَةُ الخَامِسَةُ تَمَامًا','الآن السَّاعَةُ الرَّابِعَةُ تَمَامًا','الآن السَّاعَةُ السَّادِسَةُ تَمَامًا','الآن السَّاعَةُ الخَامِسَةُ إِلَّا الرُّبُع'],ans:0},
+    {q:'إِلَّا digunakan untuk...',arab:'إِلَّا',icon:'',opts:['Tepat','Lewat','Kurang','Sekarang'],ans:2},
+    {q:'النِّصْف artinya...',arab:'النِّصْف',icon:'',opts:['Seperempat','Kurang','Tepat','Setengah'],ans:3},
+    {q:'أَمَامَ artinya...',arab:'أَمَامَ',icon:'',opts:['Di belakang','Di samping','Di depan','Di dalam'],ans:2},
+    {q:'وَرَاءَ artinya...',arab:'وَرَاءَ',icon:'',opts:['Di depan','Di samping','Di bawah','Di belakang'],ans:3},
+    {q:'"Jam delapan kurang seperempat" dalam Arab...',arab:'',icon:'',opts:['الآن السَّاعَةُ الثَّامِنَةُ وَالرُّبُع','الآن السَّاعَةُ الثَّامِنَةُ إِلَّا الرُّبُع','الآن السَّاعَةُ السَّابِعَةُ وَالرُّبُع','الآن السَّاعَةُ الثَّامِنَةُ تَمَامًا'],ans:1},
+    {q:'جَانِبَ artinya...',arab:'جَانِبَ',icon:'',opts:['Di depan','Di belakang','Di samping','Di dalam'],ans:2},
+  ]
+};
+
+// PERCAKAPAN
+const scenarios = {
+  sekolah:{
+    title:'Di Sekolah',
+    steps:[
+      {who:'r',arab:'مَرْحَبًا! مَا هُنَا؟',arti:'Halo! Apa yang ada di sini?'},
+      {who:'u',opts:[{arab:'هُنَا مَكْتَبَة',arti:'Di sini ada perpustakaan',next:1},{arab:'هُنَا مَسْجِد',arti:'Di sini ada masjid',next:1},{arab:'هُنَا فَصْل',arti:'Di sini ada kelas',next:1}]},
+      {who:'r',arab:'جَيِّد! مَا هُنَاكَ؟',arti:'Bagus! Apa yang ada di sana?'},
+      {who:'u',opts:[{arab:'هُنَاكَ مَلْعَب',arti:'Di sana ada lapangan',next:3},{arab:'هُنَاكَ حَمَّام',arti:'Di sana ada kamar kecil',next:3},{arab:'هُنَاكَ سَاحَة',arti:'Di sana ada halaman',next:3}]},
+      {who:'r',arab:'مُمْتَاز! 🌟',arti:'Luar biasa!'},
+    ]
+  },
+  profesi:{
+    title:'Tanya Profesi',
+    steps:[
+      {who:'r',arab:'مَرْحَبًا! مَنْ أَنْتَ؟',arti:'Halo! Siapa kamu?'},
+      {who:'u',opts:[{arab:'أَنَا تِلْمِيذ',arti:'Saya seorang siswa',next:1},{arab:'أَنَا مُدَرِّس',arti:'Saya seorang guru',next:1},{arab:'أَنَا طَبِيب',arti:'Saya seorang dokter',next:1}]},
+      {who:'r',arab:'مَنْ هِيَ؟',arti:'Siapa dia (perempuan)?'},
+      {who:'u',opts:[{arab:'هِيَ مُدَرِّسَة',arti:'Dia seorang guru (pr)',next:3},{arab:'هِيَ طَبِيبَة',arti:'Dia seorang dokter (pr)',next:3},{arab:'هِيَ تَاجِرَة',arti:'Dia seorang pedagang',next:3}]},
+      {who:'r',arab:'أَحْسَنْت! 👏',arti:'Hebat!'},
+    ]
+  },
+  hal:{
+    title:'Konfirmasi هَلْ',
+    steps:[
+      {who:'r',arab:'هَلْ أَنْتَ تِلْمِيذ؟',arti:'Apakah kamu seorang siswa?'},
+      {who:'u',opts:[{arab:'نَعَمْ، أَنَا تِلْمِيذ',arti:'Ya, saya seorang siswa',next:1},{arab:'لَا، أَنَا مُدَرِّس',arti:'Tidak, saya seorang guru',next:1}]},
+      {who:'r',arab:'هَلْ هُوَ فَلَّاح؟',arti:'Apakah dia seorang petani?'},
+      {who:'u',opts:[{arab:'نَعَمْ، هُوَ فَلَّاح',arti:'Ya, dia seorang petani',next:3},{arab:'لَا، هُوَ طَبِيب',arti:'Tidak, dia seorang dokter',next:3}]},
+      {who:'r',arab:'رَائِع! 🎉',arti:'Keren sekali!'},
+    ]
+  },
+  letak:{
+    title:'Letak Benda',
+    steps:[
+      {who:'r',arab:'أَيْنَ الْكِتَاب؟',arti:'Di mana buku?'},
+      {who:'u',opts:[{arab:'الْكِتَابُ عَلَى الْمَكْتَب',arti:'Buku di atas meja',next:1},{arab:'الْكِتَابُ فِي الْحَقِيبَة',arti:'Buku di dalam tas',next:1},{arab:'الْكِتَابُ تَحْتَ الْكُرْسِي',arti:'Buku di bawah kursi',next:1}]},
+      {who:'r',arab:'أَيْنَ الْقَلَم؟',arti:'Di mana pena?'},
+      {who:'u',opts:[{arab:'الْقَلَمُ فَوْقَ الْمَكْتَب',arti:'Pena di atas meja',next:3},{arab:'الْقَلَمُ أَمَامَ الْكِتَاب',arti:'Pena di depan buku',next:3},{arab:'الْقَلَمُ جَانِبَ الْكِتَاب',arti:'Pena di samping buku',next:3}]},
+      {who:'r',arab:'جَيِّد جِدًّا! ✨',arti:'Bagus sekali!'},
+    ]
+  }
+};
+
+// ============================================================
+// NAV / SECTION
+// ============================================================
+
+function showSec(id){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  const map={home:0,'sem1':1,'sem2':2,evaluasi:3,percakapan:4};
+}
+function goHome(){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.getElementById('home').classList.add('active');
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nb')[0].classList.add('active');
+}
+function showSem(n){
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById('nb-sem'+n).classList.add('active');
+  // show chapter for first bab of that sem
+  openChapter(n===1?1:4);
+}
+function showEval(){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.getElementById('evaluasi').classList.add('active');
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById('nb-eval').classList.add('active');
+  document.getElementById('eval-play').style.display='none';
+  document.getElementById('ep-result').classList.remove('show');
+}
+
+// ============================================================
+// CHAPTER
+// ============================================================
+
+let currentChId=null;
+function openChapter(n){
+  currentChId='ch'+n;
+  const ch=DATA['ch'+n];
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.getElementById('chapter').classList.add('active');
+  document.getElementById('ch-title').textContent=ch.title;
+  // build tabs
+  const tabs=[
+    {key:'materi',label:'📖 Materi'},
+    {key:'match',label:'🎯 Cocok Gambar'},
+    {key:'quiz',label:'❓ Kuis'},
+    {key:'memory',label:'🃏 Memory'},
+  ];
+  if(n===5) tabs.splice(3,0,{key:'angka',label:'🔢 Angka'});
+  document.getElementById('ch-tabs').innerHTML=tabs.map((t,i)=>`
+    <button class="tab${i===0?' active':''}" id="chtab-${t.key}" onclick="showChTab('${t.key}')">${t.label}</button>
+  `).join('');
+  showChTab('materi');
+}
+
+function showChTab(key){
+  document.querySelectorAll('#ch-tabs .tab').forEach(t=>t.classList.remove('active'));
+  const el=document.getElementById('chtab-'+key);
+  if(el) el.classList.add('active');
+  const n=parseInt(currentChId.replace('ch',''));
+  const ch=DATA[currentChId];
+  let html='';
+  if(key==='materi') html=buildMateri(n,ch);
+  else if(key==='match') { buildMatchGame(ch); return; }
+  else if(key==='quiz') { buildQuizGame(ch); return; }
+  else if(key==='memory') { buildMemoryGame(ch); return; }
+  else if(key==='angka') { buildAngkaGame(ch); return; }
+  document.getElementById('ch-content').innerHTML=html;
+}
+
+// ============================================================
+// MATERI BUILDER
+// ============================================================
+
+function buildMateri(n,ch){
+  let h='';
+  if(ch.kosakata){
+    h+=`<div class="mcard"><h3>📝 Kosakata</h3>
+    <div class="kgrid">${ch.kosakata.map(k=>`
+      <div class="kitem" onclick="speak('${k.arab}')">
+        <span class="ki-icon">${k.icon}</span>
+        <div class="ki-arab">${k.arab}</div>
+        <div class="ki-arti">${k.arti}</div>
+      </div>`).join('')}</div></div>`;
+  }
+  if(n===1) h+=`
+    <div class="mcard"><h3>📌 Isim Isyarah (Kata Tunjuk)</h3>
+      <div class="rbox"><span class="rb-label">Di sini (dekat):</span><span class="rb-arab">هُنَا</span><p>Untuk benda/orang yang <b>dekat</b> dari pembicara</p></div>
+      <div class="rbox" style="border-left-color:#8B5CF6;background:linear-gradient(135deg,#F5F0FF,#EEF2FF)"><span class="rb-label">Di sana (jauh):</span><span class="rb-arab">هُنَاكَ</span><p>Untuk benda/orang yang <b>jauh</b> dari pembicara</p></div>
+      <div class="div"></div>
+      <h3 style="margin:0 0 10px;color:#D97706">❓ Pola Kalimat Tanya</h3>
+      <div class="rbox orange"><span class="rb-label">مَا = APA (untuk benda)</span><span class="rb-arab" style="font-size:1.3rem">مَا هُنَا؟ / مَا هُنَاكَ؟</span></div>
+      <div class="ebox"><div class="e-q">مَا هُنَا؟</div><div class="e-tr">Apa yang ada di sini?</div>
+      <div class="e-a">هُنَا مَكْتَبَة</div><div class="e-tr">Di sini ada perpustakaan</div></div>
+      <div class="ebox"><div class="e-q">مَا هُنَاكَ؟</div><div class="e-tr">Apa yang ada di sana?</div>
+      <div class="e-a">هُنَاكَ مَلْعَب</div><div class="e-tr">Di sana ada lapangan</div></div>
+    </div>`;
+  if(n===2){
+    const dh=ch.dhamir||[];
+    h+=`<div class="mcard"><h3>📌 Dhamir Munfasil</h3>
+      <div class="kgrid">${dh.map(d=>`<div class="kitem" onclick="speak('${d.arab}')"><span class="ki-icon">${d.icon}</span><div class="ki-arab">${d.arab}</div><div class="ki-arti">${d.arti}</div></div>`).join('')}</div>
+      <div class="div"></div>
+      <h3 style="margin:0 0 10px;color:#D97706">❓ Kata Tanya مَنْ = Siapa?</h3>
+      <div class="rbox orange"><span class="rb-label">Untuk menanyakan orang (bukan benda/tempat)</span><span class="rb-arab" style="font-size:1.3rem">مَنْ + ضمير ؟</span></div>
+      <div class="ebox"><div class="e-q">مَنْ أَنْتَ؟</div><div class="e-tr">Siapa kamu? (lk)</div>
+      <div class="e-a">أَنَا تِلْمِيذ</div><div class="e-tr">Saya seorang siswa</div></div>
+      <div class="ebox"><div class="e-q">مَنْ هِيَ؟</div><div class="e-tr">Siapa dia? (pr)</div>
+      <div class="e-a">هِيَ مُدَرِّسَة</div><div class="e-tr">Dia seorang guru (pr)</div></div>
+    </div>`;
+  }
+  if(n===3) h+=`
+    <div class="mcard"><h3>📌 Kata Tanya هَلْ = Apakah?</h3>
+      <div class="rbox" style="border-left-color:#10B981;background:linear-gradient(135deg,#ECFDF5,#F0FFF4)">
+        <span class="rb-label">هَلْ = Apakah (jawaban Ya/Tidak)</span>
+        <span class="rb-arab" style="font-size:1.3rem">هَلْ + ضمير + اسم ؟</span>
+        <p style="margin-top:8px">✅ Ya = <b>نَعَمْ</b>&nbsp;&nbsp;&nbsp;❌ Tidak = <b>لَا</b></p>
+      </div>
+      <div class="ebox"><div class="e-q">هَلْ هُوَ مُدَرِّس؟</div><div class="e-tr">Apakah dia seorang guru?</div>
+      <div class="e-a">نَعَمْ، هُوَ مُدَرِّس</div><div class="e-tr">Ya, dia seorang guru</div></div>
+      <div class="ebox"><div class="e-q">هَلْ هِيَ طَبِيبَة؟</div><div class="e-tr">Apakah dia dokter (pr)?</div>
+      <div class="e-a">لَا، هِيَ مُدَرِّسَة</div><div class="e-tr">Tidak, dia seorang guru (pr)</div></div>
+    </div>`;
+  if(n===4) h+=`
+    <div class="mcard"><h3>📌 Zharful Makān (Keterangan Tempat)</h3>
+      <div class="rbox"><span class="rb-label">Pola: اسم + زرف مكان + اسم</span><span class="rb-arab" style="font-size:1.3rem">الكتاب فَوْقَ المكتب</span></div>
+      <div class="rbox" style="border-left-color:#8B5CF6;background:linear-gradient(135deg,#F5F0FF,#EEF2FF)">
+        <span class="rb-label">أَيْنَ = Di mana?</span><span class="rb-arab" style="font-size:1.3rem">أَيْنَ + اسم ؟</span>
+      </div>
+      <div class="ebox"><div class="e-q">أَيْنَ الْكِتَاب؟</div><div class="e-tr">Di mana buku?</div>
+      <div class="e-a">الْكِتَابُ عَلَى الْمَكْتَب</div><div class="e-tr">Buku di atas meja</div></div>
+      <div class="ebox"><div class="e-q">أَيْنَ الْقَلَم؟</div><div class="e-tr">Di mana pena?</div>
+      <div class="e-a">الْقَلَمُ فِي الْحَقِيبَة</div><div class="e-tr">Pena di dalam tas</div></div>
+    </div>`;
+  if(n===5) h+=`
+    <div class="mcard"><h3>📌 Cara Menyebut Jam</h3>
+      <div class="rbox orange"><span class="rb-label">Menanyakan jam:</span><span class="rb-arab" style="font-size:1.3rem">كَمِ السَّاعَةُ الآن؟</span></div>
+      <table style="width:100%;border-collapse:collapse;font-size:.85rem;margin-top:12px">
+        <thead><tr style="background:#F5F0FF"><th style="padding:8px;text-align:left">Pola</th><th style="padding:8px;text-align:right">Contoh Arab</th><th style="padding:8px">Arti</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:8px">Tepat</td><td style="padding:8px;direction:rtl">السَّاعَةُ الثَّامِنَةُ تَمَامًا</td><td style="padding:8px;text-align:center">Jam 8 tepat</td></tr>
+          <tr style="background:#F9F9F9"><td style="padding:8px">Lewat menit</td><td style="padding:8px;direction:rtl">السَّاعَةُ الخَامِسَةُ وَعَشْرُ دَقَائِق</td><td style="padding:8px;text-align:center">Jam 5 lewat 10 menit</td></tr>
+          <tr><td style="padding:8px">Lewat ¼</td><td style="padding:8px;direction:rtl">السَّاعَةُ السَّابِعَةُ وَالرُّبُع</td><td style="padding:8px;text-align:center">Jam 7 lewat ¼</td></tr>
+          <tr style="background:#F9F9F9"><td style="padding:8px">Lewat ½</td><td style="padding:8px;direction:rtl">السَّاعَةُ التَّاسِعَةُ وَالنِّصْف</td><td style="padding:8px;text-align:center">Jam 9 lewat ½</td></tr>
+          <tr><td style="padding:8px">Kurang menit</td><td style="padding:8px;direction:rtl">السَّاعَةُ العَاشِرَةُ إِلَّا خَمْسَ دَقَائِق</td><td style="padding:8px;text-align:center">Jam 10 kurang 5</td></tr>
+          <tr style="background:#F9F9F9"><td style="padding:8px">Kurang ¼</td><td style="padding:8px;direction:rtl">السَّاعَةُ الثَّامِنَةُ إِلَّا الرُّبُع</td><td style="padding:8px;text-align:center">Jam 8 kurang ¼</td></tr>
+        </tbody>
+      </table>
+    </div>`;
+  return h;
+}
+
+// ============================================================
+// MATCH GAME — cocokkan kata Arab ke gambar
+// ============================================================
+
+let matchAnswers={}, matchCorrect=0, matchTotal=0;
+
+function buildMatchGame(ch){
+  const items=shuffle([...ch.matchSets]);
+  matchCorrect=0; matchTotal=items.length;
+  matchAnswers={};
+  items.forEach((item,i)=>matchAnswers['slot'+i]=null);
+
+  // word bank shuffled separately
+  const words=shuffle(items.map(it=>({arab:it.arab,id:'slot'+items.indexOf(it)})));
+  // but we need original idx — redo
+  const wordBank=shuffle(items.map((it,i)=>({arab:it.arab,idx:i})));
+
+  const slotsHTML=items.map((it,i)=>`
+    <div class="match-target" id="slot${i}" 
+      ondragover="ev.preventDefault();this.classList.add('hover')" 
+      ondragleave="this.classList.remove('hover')"
+      ondrop="dropWord(event,${i})" onclick="tapSlot(${i})">
+      <span class="tgt-icon">${it.icon}</span>
+      <div>
+        <div class="tgt-label">${it.arti}</div>
+        <div class="tgt-placed" id="placed${i}"></div>
+      </div>
+    </div>
+  `).join('');
+
+  const wordsHTML=wordBank.map((w,wi)=>`
+    <div class="match-word" id="mw${wi}" draggable="true"
+      ondragstart="dragStart(event,${wi},${w.idx})"
+      onclick="tapWord(${wi},${w.idx})">
+      ${w.arab}
+    </div>
+  `).join('');
+
+  document.getElementById('ch-content').innerHTML=`
+    <div class="game-area">
+      <div class="game-title">🎯 Cocokkan Kata Arab dengan Gambar!</div>
+      <div class="game-subtitle">Seret atau klik kata Arab, lalu klik gambar yang sesuai</div>
+      <div class="sbar">
+        <div class="sbar-prog"><div class="sbar-fill" id="match-fill" style="width:0%"></div></div>
+        <div class="stext" id="match-prog">0/${matchTotal}</div>
+        <div class="sbadge">✅ <span id="match-score">0</span></div>
+      </div>
+      <div class="match-words" id="match-words">${wordsHTML}</div>
+      <div style="margin:16px 0 8px;font-weight:800;color:#555;font-size:.88rem">📍 Target:</div>
+      <div class="match-wrap" id="match-slots">${slotsHTML}</div>
+    </div>
+    <div class="result" id="match-result">
+      <span class="res-emoji">🎉</span>
+      <h2>Semua Cocok!</h2>
+      <div class="res-score">🌟🌟🌟</div>
+      <p>Kamu berhasil mencocokkan semua kata!</p>
+      <button class="btn-restart" onclick="buildMatchGame(DATA[currentChId])">🔄 Main Lagi</button>
+    </div>
+  `;
+  matchItems=items;
+  matchWordBank=wordBank;
+  selectedWord=null;
+}
+
+let matchItems=[], matchWordBank=[], selectedWord=null;
+
+function dragStart(e,wi,idx){
+  e.dataTransfer.setData('wi',wi);
+  e.dataTransfer.setData('idx',idx);
+  document.getElementById('mw'+wi).classList.add('dragging');
+}
+
+function dropWord(e,slotIdx){
+  e.preventDefault();
+  const wi=e.dataTransfer.getData('wi');
+  const wordIdx=parseInt(e.dataTransfer.getData('idx'));
+  document.getElementById('mw'+wi).classList.remove('dragging');
+  document.getElementById('slot'+slotIdx).classList.remove('hover');
+  placeWord(slotIdx,wordIdx,wi);
+}
+
+function tapWord(wi,idx){
+  if(document.getElementById('mw'+wi).classList.contains('used')) return;
+  document.querySelectorAll('.match-word').forEach(w=>w.style.outline='');
+  if(selectedWord && selectedWord.wi==wi){ selectedWord=null; return; }
+  selectedWord={wi,idx};
+  document.getElementById('mw'+wi).style.outline='3px solid #FCD34D';
+}
+
+function tapSlot(slotIdx){
+  if(!selectedWord) return;
+  document.getElementById('mw'+selectedWord.wi).style.outline='';
+  placeWord(slotIdx,selectedWord.idx,selectedWord.wi);
+  selectedWord=null;
+}
+
+function placeWord(slotIdx,wordIdx,wi){
+  const slot=document.getElementById('slot'+slotIdx);
+  const placedEl=document.getElementById('placed'+slotIdx);
+  const correct=matchItems[slotIdx].arab===matchWordBank[wi].arab;
+  if(correct){
+    placedEl.textContent=matchWordBank[wi].arab;
+    slot.classList.add('correct');
+    document.getElementById('mw'+wi).classList.add('used');
+    speak(matchWordBank[wi].arab);
+    matchCorrect++;
+    document.getElementById('match-score').textContent=matchCorrect;
+    document.getElementById('match-fill').style.width=(matchCorrect/matchTotal*100)+'%';
+    document.getElementById('match-prog').textContent=matchCorrect+'/'+matchTotal;
+    if(matchCorrect===matchTotal) setTimeout(()=>document.getElementById('match-result').classList.add('show'),600);
+  } else {
+    slot.classList.add('wrong');
+    setTimeout(()=>slot.classList.remove('wrong'),800);
+  }
+}
+
+// ============================================================
+// QUIZ GAME
+// ============================================================
+
+let qList=[], qIdx=0, qScore=0;
+
+function buildQuizGame(ch){
+  qList=shuffle([...ch.quiz]);
+  qIdx=0; qScore=0;
+  document.getElementById('ch-content').innerHTML=`
+    <div class="game-area">
+      <div class="game-title">❓ Kuis Pilihan Ganda</div>
+      <div class="game-subtitle">Jawab semua soal dengan benar!</div>
+      <div class="sbar">
+        <div class="sbar-prog"><div class="sbar-fill" id="q-fill" style="width:0%"></div></div>
+        <div class="stext" id="q-prog">0/${qList.length}</div>
+        <div class="sbadge">⭐ <span id="q-score">0</span></div>
+      </div>
+      <div id="q-card"></div>
+      <div class="qfb" id="q-fb"></div>
+      <button class="btn-next" id="q-next" onclick="nextQ()">Lanjut →</button>
+    </div>
+    <div class="result" id="q-result">
+      <span class="res-emoji" id="q-emoji">🏆</span>
+      <h2>Kuis Selesai!</h2>
+      <div class="res-score"><span id="q-final">0</span>/${qList.length}</div>
+      <p id="q-msg"></p>
+      <div class="stars" id="q-stars"></div>
+      <button class="btn-restart" onclick="buildQuizGame(DATA[currentChId])">🔄 Coba Lagi</button>
+    </div>`;
+  renderQ();
+}
+
+function renderQ(){
+  const q=qList[qIdx];
+  document.getElementById('q-fill').style.width=(qIdx/qList.length*100)+'%';
+  document.getElementById('q-prog').textContent=qIdx+'/'+qList.length;
+  document.getElementById('q-fb').className='qfb';
+  document.getElementById('q-next').className='btn-next';
+  let arab='';
+  if(q.icon) arab=`<span class="qicn">${q.icon}</span>`;
+  else if(q.arab) arab=`<div class="qarab" onclick="speak('${q.arab}')">${q.arab} 🔊</div>`;
+  document.getElementById('q-card').innerHTML=`
+    <div class="qcard">
+      <div class="qnum">Soal ${qIdx+1} dari ${qList.length}</div>
+      <div class="qtxt">${q.q}</div>
+      ${arab}
+    </div>
+    <div class="qopts">${q.opts.map((o,i)=>`
+      <button class="qopt" onclick="ansQ(${i})" id="qo${i}">
+        <span>${['🅐','🅑','🅒','🅓'][i]}</span>${o}
+      </button>`).join('')}</div>`;
+}
+
+function ansQ(idx){
+  const q=qList[qIdx];
+  document.querySelectorAll('.qopt').forEach(b=>b.disabled=true);
+  const fb=document.getElementById('q-fb');
+  if(idx===q.ans){
+    document.getElementById('qo'+idx).classList.add('correct');
+    qScore++; document.getElementById('q-score').textContent=qScore;
+    fb.textContent='✅ Benar! '+['Keren!','Hebat!','Pintar!','Mantap!'][Math.floor(Math.random()*4)];
+    fb.className='qfb ok show';
+    if(q.arab) speak(q.arab);
+  } else {
+    document.getElementById('qo'+idx).classList.add('wrong');
+    document.getElementById('qo'+q.ans).classList.add('correct');
+    fb.textContent='❌ Salah. Jawaban: '+q.opts[q.ans];
+    fb.className='qfb no show';
+  }
+  document.getElementById('q-next').className='btn-next show';
+}
+
+function nextQ(){
+  qIdx++;
+  if(qIdx>=qList.length){
+    document.getElementById('q-result').classList.add('show');
+    document.getElementById('q-final').textContent=qScore;
+    const pct=qScore/qList.length;
+    document.getElementById('q-emoji').textContent=pct>=0.9?'🏆':pct>=0.7?'🌟':'💪';
+    document.getElementById('q-msg').textContent=pct>=0.9?'Sempurna!':pct>=0.7?'Bagus sekali!':pct>=0.5?'Lumayan, terus belajar!':'Jangan menyerah, coba lagi!';
+    document.getElementById('q-stars').textContent='⭐'.repeat(Math.round(pct*5));
+  } else renderQ();
+}
+
+// ============================================================
+// MEMORY GAME
+// ============================================================
+
+let memFlipped=[], memMatched=0, memMoves=0, memLocked=false, memItems=[];
+
+function buildMemoryGame(ch){
+  memFlipped=[]; memMatched=0; memMoves=0; memLocked=false;
+  const items=shuffle([...ch.matchSets]).slice(0,6);
+  memItems=items;
+  // pairs: icon card + arab card
+  let cards=[];
+  items.forEach((it,i)=>{
+    cards.push({id:'ic'+i,pair:i,type:'icon',icon:it.icon,arab:it.arab,arti:it.arti});
+    cards.push({id:'ar'+i,pair:i,type:'arab',icon:it.icon,arab:it.arab,arti:it.arti});
+  });
+  cards=shuffle(cards);
+
+  document.getElementById('ch-content').innerHTML=`
+    <div class="game-area">
+      <div class="game-title">🃏 Memory Match</div>
+      <div class="game-subtitle">Temukan pasangan Gambar + Kata Arab!</div>
+      <div class="sbar">
+        <div style="font-weight:800;color:#555;font-size:.88rem">Langkah: <span id="mem-mv">0</span></div>
+        <div style="font-weight:800;color:#555;font-size:.88rem">Pasangan: <span id="mem-pr">0</span>/6</div>
+        <button onclick="buildMemoryGame(DATA[currentChId])" style="background:none;border:2px solid #ddd;border-radius:20px;padding:5px 14px;cursor:pointer;font-weight:700;font-size:.8rem">🔄 Ulang</button>
+      </div>
+      <div class="mem-grid" id="mem-grid">${cards.map(c=>`
+        <div class="mc" id="mc-${c.id}" data-pair="${c.pair}" data-type="${c.type}" data-arab="${c.arab}" onclick="flipMem(this)">
+          <div class="mc-inner">
+            <div class="mcf">❓</div>
+            <div class="mcb">
+              ${c.type==='icon'?`<span class="mb-icon">${c.icon}</span><span class="mb-arti">${c.arti}</span>`:`<span class="mb-arab">${c.arab}</span><span class="mb-arti">${c.arti}</span>`}
+            </div>
+          </div>
+        </div>`).join('')}</div>
+    </div>
+    <div class="result" id="mem-result">
+      <span class="res-emoji">🏆</span><h2>Hebat!</h2>
+      <p id="mem-msg"></p>
+      <button class="btn-restart" onclick="buildMemoryGame(DATA[currentChId])">Main Lagi</button>
+    </div>`;
+}
+
+function flipMem(el){
+  if(memLocked||el.classList.contains('flipped')||el.classList.contains('matched')) return;
+  el.classList.add('flipped');
+  speak(el.dataset.arab);
+  memFlipped.push(el);
+  if(memFlipped.length===2){
+    memMoves++; document.getElementById('mem-mv').textContent=memMoves;
+    memLocked=true;
+    const [a,b]=memFlipped;
+    if(a.dataset.pair===b.dataset.pair&&a.dataset.type!==b.dataset.type){
+      a.classList.add('matched'); b.classList.add('matched');
+      memMatched++; document.getElementById('mem-pr').textContent=memMatched;
+      memFlipped=[]; memLocked=false;
+      if(memMatched===6) setTimeout(()=>{
+        document.getElementById('mem-result').classList.add('show');
+        document.getElementById('mem-msg').textContent=`Selesai dalam ${memMoves} langkah! ${memMoves<=10?'Luar biasa! 🌟':'Bagus! Terus berlatih!'}`;
+      },500);
+    } else {
+      setTimeout(()=>{a.classList.remove('flipped');b.classList.remove('flipped');memFlipped=[];memLocked=false;},1000);
+    }
+  }
+}
+
+// ============================================================
+// ANGKA GAME (ch5 only)
+// ============================================================
+
+let angkaQ=[], angkaIdx2=0, angkaScore2=0;
+
+function buildAngkaGame(ch){
+  angkaQ=shuffle([...ch.angkaData]).slice(0,10);
+  angkaIdx2=0; angkaScore2=0;
+  document.getElementById('ch-content').innerHTML=`
+    <div class="game-area">
+      <div class="game-title">🔢 Game Angka Arab</div>
+      <div class="game-subtitle">Pilih angka Arab yang sesuai dengan angka yang tampil!</div>
+      <div class="angka-display">
+        <div class="angka-num" id="a-num">1</div>
+        <div class="angka-hint">Pilih angka Arab yang benar!</div>
+      </div>
+      <div class="aopts" id="a-opts"></div>
+      <div class="qfb" id="a-fb" style="margin-top:14px"></div>
+      <div style="text-align:center;margin-top:12px" class="sbadge" style="display:inline-block">Soal: <span id="a-soal">1</span>/10 &nbsp;|&nbsp; ⭐ <span id="a-score">0</span></div>
+    </div>`;
+  nextAngka2();
+}
+
+function nextAngka2(){
+  if(angkaIdx2>=10){
+    document.getElementById('a-opts').innerHTML=`<div style="grid-column:1/-1;text-align:center">
+      <div style="font-size:2.5rem;margin-bottom:12px">${angkaScore2>=8?'🏆':angkaScore2>=6?'🌟':'💪'}</div>
+      <div style="font-family:var(--fd);font-size:1.8rem;color:#5B21B6">Skor: ${angkaScore2}/10</div>
+      <button class="btn-restart" style="margin-top:14px" onclick="buildAngkaGame(DATA[currentChId])">Main Lagi</button>
+    </div>`;
+    document.getElementById('a-num').textContent='🎉';
+    return;
+  }
+  const correct=angkaQ[angkaIdx2];
+  document.getElementById('a-num').textContent=correct.n;
+  document.getElementById('a-soal').textContent=angkaIdx2+1;
+  document.getElementById('a-fb').className='qfb';
+  const wrongs=shuffle(DATA.ch5.angkaData.filter(a=>a.n!==correct.n)).slice(0,3);
+  const all=shuffle([correct,...wrongs]);
+  document.getElementById('a-opts').innerHTML=all.map((a)=>`
+    <button class="aopt" onclick="ansAngka(this,${a.n===correct.n},'${a.arab}')">
+      <span class="ao-arab">${a.arab}</span>
+      <span class="ao-latin">${a.latin}</span>
+    </button>`).join('');
+}
+
+function ansAngka(el,correct,arab){
+  document.querySelectorAll('.aopt').forEach(b=>b.disabled=true);
+  const fb=document.getElementById('a-fb');
+  if(correct){
+    el.classList.add('correct');
+    angkaScore2++; document.getElementById('a-score').textContent=angkaScore2;
+    fb.textContent='✅ Benar!'; fb.className='qfb ok show';
+    speak(arab);
+  } else {
+    el.classList.add('wrong');
+    fb.textContent='❌ Salah!'; fb.className='qfb no show';
+  }
+  angkaIdx2++;
+  setTimeout(nextAngka2,1300);
+}
+
+// ============================================================
+// EVALUASI
+// ============================================================
+
+let epList=[], epIdx=0, epScore=0;
+
+function startEval(sem){
+  epList=shuffle([...evalQ[sem]]);
+  epIdx=0; epScore=0;
+  document.getElementById('eval-play').style.display='';
+  document.getElementById('ep-result').classList.remove('show');
+  document.getElementById('ep-fill').style.width='0%';
+  document.getElementById('ep-score').textContent=0;
+  renderEvalQ();
+}
+
+function renderEvalQ(){
+  const q=epList[epIdx];
+  document.getElementById('ep-fill').style.width=(epIdx/epList.length*100)+'%';
+  document.getElementById('ep-txt').textContent=epIdx+'/'+epList.length;
+  document.getElementById('ep-fb').className='qfb';
+  document.getElementById('ep-next').className='btn-next';
+  let arab='';
+  if(q.icon) arab=`<div style="font-size:2.5rem;text-align:center;margin:10px 0">${q.icon}</div>`;
+  else if(q.arab) arab=`<div class="qarab" onclick="speak('${q.arab}')">${q.arab} 🔊</div>`;
+  document.getElementById('ep-q').innerHTML=`
+    <div class="qcard">
+      <div class="qnum">Soal ${epIdx+1} dari ${epList.length}</div>
+      <div class="qtxt">${q.q}</div>${arab}
+    </div>
+    <div class="qopts">${q.opts.map((o,i)=>`
+      <button class="qopt" onclick="ansEval(${i})" id="epo${i}"><span>${['🅐','🅑','🅒','🅓'][i]}</span>${o}</button>`).join('')}</div>`;
+}
+
+function ansEval(idx){
+  const q=epList[epIdx];
+  document.querySelectorAll('#ep-q .qopt').forEach(b=>b.disabled=true);
+  const fb=document.getElementById('ep-fb');
+  if(idx===q.ans){
+    document.getElementById('epo'+idx).classList.add('correct');
+    epScore++; document.getElementById('ep-score').textContent=epScore;
+    fb.textContent='✅ Benar!'; fb.className='qfb ok show';
+  } else {
+    document.getElementById('epo'+idx).classList.add('wrong');
+    document.getElementById('epo'+q.ans).classList.add('correct');
+    fb.textContent='❌ Salah. Jawaban: '+q.opts[q.ans];
+    fb.className='qfb no show';
+  }
+  document.getElementById('ep-next').className='btn-next show';
+}
+
+function nextEvalQ(){
+  epIdx++;
+  if(epIdx>=epList.length){
+    document.getElementById('ep-result').classList.add('show');
+    document.getElementById('ep-final').textContent=epScore;
+    const pct=epScore/epList.length;
+    document.getElementById('ep-emoji').textContent=pct>=0.9?'🏆':pct>=0.7?'🌟':pct>=0.5?'😊':'💪';
+    document.getElementById('ep-msg').textContent=pct>=0.9?'SEMPURNA! Kamu menguasai semua materi!':pct>=0.7?'Bagus sekali! Nilai kamu memuaskan.':pct>=0.5?'Lumayan! Coba pelajari lagi materi yang salah.':'Jangan menyerah! Pelajari lagi materinya ya.';
+    document.getElementById('ep-stars').textContent='⭐'.repeat(Math.round(pct*5));
+  } else renderEvalQ();
+}
+
+// ============================================================
+// PERCAKAPAN
+// ============================================================
+
+let chatStep=0, currentSc='sekolah';
+
+function setScenario(name){
+  currentSc=name;
+  chatStep=0;
+  document.querySelectorAll('.sc-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sc-'+name).classList.add('active');
+  document.getElementById('chatbox').innerHTML='';
+  document.getElementById('chat-opts').innerHTML='';
+  nextChatStep();
+}
+
+function nextChatStep(){
+  const sc=scenarios[currentSc];
+  if(chatStep>=sc.steps.length) return;
+  const step=sc.steps[chatStep];
+  if(step.who==='r'){
+    addMsg('r',step.arab,step.arti);
+    chatStep++;
+    setTimeout(nextChatStep,700);
+  } else {
+    showOpts(step.opts);
+  }
+}
+
+function addMsg(who,arab,arti){
+  const box=document.getElementById('chatbox');
+  const d=document.createElement('div');
+  d.className='cmsg '+(who==='r'?'':'user');
+  d.innerHTML=`<div class="cav ${who==='r'?'r':'u'}">${who==='r'?'🤖':'😊'}</div>
+    <div class="cbub"><div class="b-arab">${arab}</div><div class="b-tr">${arti}</div></div>`;
+  box.appendChild(d);
+  box.scrollTop=box.scrollHeight;
+  if(who==='r') speak(arab);
+}
+
+function showOpts(opts){
+  document.getElementById('chat-opts').innerHTML=opts.map((o,i)=>`
+    <button class="copt" onclick="pickOpt(${i})">
+      <span class="co-arab">${o.arab}</span>
+      <span class="co-arti">${o.arti}</span>
+    </button>`).join('');
+}
+
+function pickOpt(i){
+  const sc=scenarios[currentSc];
+  const step=sc.steps[chatStep];
+  const opt=step.opts[i];
+  document.getElementById('chat-opts').innerHTML='';
+  addMsg('u',opt.arab,opt.arti);
+  chatStep=opt.next+1;
+  setTimeout(nextChatStep,700);
+}
+
+// ============================================================
+// UTILS
+// ============================================================
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function speak(t){if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=0.8;speechSynthesis.speak(u)}}
+function ev(e){e.preventDefault()} // helper for ondragover inline
+
+// init
+document.addEventListener('dragover',e=>{
+  // for slots using ondragover="ev.preventDefault()"
+  // handled inline
+});
+</script>
+</body>
+</html>
+HTMLEOF
+echo "Done"
